@@ -1,3 +1,4 @@
+import Brand from "./Brand";
 import Link from "next/link";
 import Icon from "./Icon";
 import { SITE, CONTACT_HREF } from "../lib/config";
@@ -8,7 +9,7 @@ export default function Footer() {
       <div className="w">
         <div className="fgrid">
           <div className="fcol fbrand">
-            <div className="logo">{SITE.name}</div>
+            <div className="logo"><Brand /></div>
             <p>The premium all-in-one workspace for real estate professionals. Properties, clients, reviews and invoices in one place.</p>
             <a className="btn s" href={CONTACT_HREF}>Start free trial</a>
           </div>

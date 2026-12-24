@@ -1,4 +1,5 @@
 "use client";
+import Brand from "./Brand";
 import Link from "next/link";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
@@ -12,7 +13,7 @@ export default function Nav() {
 
   return (
     <nav className={open ? "open" : undefined}>
-      <Link href="/" className="logo" onClick={close}>{SITE.name}</Link>
+      <Link href="/" className="logo" onClick={close}><Brand /></Link>
       <div className="right">
         <div className="links">
           {links.map(([t, h]) => <a className="nl" href={h} key={t}>{t}</a>)}
