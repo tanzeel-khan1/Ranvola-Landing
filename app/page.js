@@ -1,4 +1,9 @@
+import Skyline from "../components/Skyline";
+import ReviewRequest from "../components/ReviewRequest";
+import { LuArrowDown, LuArrowUpRight, LuCircleCheck, LuDownload, LuStar } from "react-icons/lu";
 import Nav from "../components/Nav";
+import WorkspacePreview from "../components/WorkspacePreview";
+import ReviewDemo from "../components/ReviewDemo";
 import Footer from "../components/Footer";
 import Icon from "../components/Icon";
 import Scene from "../components/Scene";
@@ -6,13 +11,12 @@ import ContactForm from "../components/ContactForm";
 import { SITE, CONTACT_HREF } from "../lib/config";
 
 const features = [
-  ["home", "Property management", "Sales and rental listings with prices, photos, details and availability status."],
-  ["users", "Client management", "Store client details and requirements, and track every client from first contact to closing."],
-  ["star", "Client reviews", "Collect reviews with a simple link and show approved ones on your public agent profile."],
-  ["invoice", "Invoices", "Create and send professional invoices, and track whether they’re sent, viewed or paid."],
-  ["pen", "Notes", "Capture business notes and ideas in one place so nothing gets forgotten."],
-  ["contract", "Contracts", "Manage contracts and documents together, ready whenever you need them."],
-  ["bulb", "Ideas & Tickets", "Log ideas, requests and tasks as tickets and keep track of what’s next."],
+  ["star", "Client reviews & reputation", "Send a feedback link after closing. Clients can leave a rating without signing up. Choose which approved reviews to show on your public agent profile."],
+  ["home", "Property listings", "List homes, plots and commercial spaces for sale or rent. Add photos, prices, floor area and room details. Filter by availability to see what you can show today."],
+  ["users", "Client pipeline", "Keep contact details, budgets and requirements together. Track each enquiry through viewings and negotiations, record the outcome and see who needs a follow-up."],
+  ["invoice", "Invoices & expenses", "Email invoices and see which have been viewed, paid or are overdue. Record expenses, compare revenue with profit and download PDF statements."],
+  ["layout", "Company workspaces", "Work independently or switch between companies. Each workspace keeps its records separate, with owner access controls and a bin for restoring deleted records."],
+  ["contract", "Contracts, documents & notes", "Keep agreements and company documents alongside reusable records. Save viewing notes and turn ideas or requests into tickets you can track."],
 ];
 
 const tiles = [
@@ -21,14 +25,17 @@ const tiles = [
   ["car", "Always one step ahead", "Follow-ups and invoices tracked, so nothing slips while you’re out with clients."],
 ];
 
-const side = [["layout", "Dashboard"], ["users", "Clients"], ["home", "Properties"], ["invoice", "Invoices"], ["bulb", "Ideas & Tickets"], ["pen", "Notepad"], ["contract", "Contracts"], ["folder", "Documents"]];
-
-const stats = [["Monthly revenue", "£4,850", "72%"], ["Net profit", "£3,120", "58%"], ["Invoices paid", "12", "84%"]];
+const side = [["layout", "Overview"], ["invoice", "Financials"], ["home", "Companies"], ["message", "Client feedback"], ["folder", "Documents"], ["users", "Profile"]];
+const stats = [["Revenue", "€220.02"], ["Expenses", "€0.00"], ["Profit", "€220.02"], ["Margin", "100.0%"]];
+const feedback = [
+  ["Smith", 5, "Sebastian is a good realtor."],
+  ["James", 3, "Good service from Sebastian Properties."],
+];
 
 const reviews = [
-  ["star", "Effortless for clients", "One link. A rating and a few words in under a minute."],
+  ["star", "Effortless for clients", "Clients leave a rating and a few words through your link. You get a notification when feedback arrives."],
   ["shield", "Checked and trusted", "Reviews are checked by the Ranvola team, and agents can’t edit the originals."],
-  ["share", "Share with pride", "Approved reviews live on your public page and can be shared on social media."],
+  ["share", "Share with pride", "Accept or dismiss checked reviews for your public page, then share published reviews on social media."],
 ];
 
 const steps = [
@@ -38,10 +45,11 @@ const steps = [
 ];
 
 const faqs = [
+  ["Do clients need a login to leave a review?", "No. They open your link, select a star rating and write their feedback. Ranvola checks the submission before you choose whether to publish it."],
   ["How do I start the free trial?", "Just fill in the contact form below. We’ll set up your account and you can start straight away."],
   ["What happens after 7 days?", "We’ll get in touch before your trial ends. If you’d like to continue, we’ll arrange it with you directly. There’s no automatic charge."],
   ["Is my clients’ data safe?", "Each workspace keeps its data separate, and access is protected by secure login with email verification. We take data protection seriously. See our privacy policy for more detail."],
-  ["Who is Ranvola for?", "Independent real estate agents, brokers and realtors who want everything organised in one place."],
+  ["Who is Ranvola for?", "Independent agents, realtors, brokers and growing real estate teams can use Ranvola to organise their work."],
   ["Can I use my own currency?", "Yes. You can choose the currency that suits you inside the app."],
 ];
 
@@ -52,23 +60,26 @@ export default function Home() {
 
       <div className="w">
         <div className="hero">
-          <div className="beam" />
-          <span className="tag">For independent real estate professionals</span>
-          <h1>Run your real estate business<br /><em>Organized</em></h1>
-          <p className="sub">Manage properties, clients, reviews, invoices, notes, and contracts — all in one elegant workspace.</p>
-          <div className="ctas">
-            <a className="btn" href={CONTACT_HREF}>Start your free trial</a>
-            <a className="btn g" href="#features">Explore Ranvola</a>
+          <Skyline />
+          <div className="intro">
+            <span className="tag">Real estate workspace</span>
+            <h1>Close the deal.<br /><em>Earn the review.</em></h1>
+            <p className="sub">Manage listings, clients and invoices in Ranvola. After the handover, collect a review with one simple link.</p>
+            <a className="loginBenefit" href="#reviews"><LuCircleCheck aria-hidden="true" /> No client login required <LuArrowDown aria-hidden="true" /></a>
+            <div className="ctas">
+              <a className="btn" href={CONTACT_HREF}>Start free trial <LuArrowUpRight aria-hidden="true" /></a>
+              <ReviewDemo />
+            </div>
+            <p className="note">{SITE.trialDays} days free · No payment details required</p>
           </div>
-          <p className="note">{SITE.trialDays} DAYS FREE · NO PAYMENT DETAILS REQUIRED</p>
         </div>
       </div>
 
       <section id="features">
         <div className="w">
           <div className="eyebrow">Features</div>
-          <h2>Everything you need.<br />Nothing you don’t.</h2>
-          <p className="lead">Say goodbye to spreadsheets, scattered chats and five different apps.</p>
+          <h2>One workspace for every deal.</h2>
+          <p className="lead">Keep property details, client conversations and paperwork together.</p>
           <div className="flist">
             {features.map(([ic, t, d]) => (
               <div className="fi" key={t}>
@@ -98,39 +109,63 @@ export default function Home() {
 
       <section>
         <div className="w">
-          <div className="eyebrow">Preview</div>
-          <h2>Your whole business,<br />at a glance.</h2>
-          <p className="lead">A clean dashboard that shows how your business is doing the moment you log in.</p>
-          <div className="win">
-            <div className="bar"><i /><i /><i /></div>
+          <div className="workspaceTour">
+            <div>
+              <div className="eyebrow">Interactive preview</div>
+              <h2>Your whole business,<br /><em>at a glance.</em></h2>
+              <p className="lead">Switch between properties, clients and invoices to see what’s available, who’s viewing and which payments have arrived.</p>
+            </div>
+            <WorkspacePreview />
+          </div>
+          <div className="win overview">
             <div className="dash">
               <div className="side">
-                {side.map(([ic, s], i) => (
-                  <div key={s} className={i === 0 ? "on" : undefined}><Icon name={ic} small />{s}</div>
+                <div><b>Sebastian</b><small>WORKSPACE</small>Sebastian Properties</div>
+                <small>MENU</small>
+                {side.map(([icon, label], index) => (
+                  <div key={label} className={index === 0 ? "on" : undefined}>
+                    <Icon name={icon} small />{label}
+                  </div>
                 ))}
               </div>
               <div className="main">
-                <h4>Your Dashboard</h4>
+                <div className="reportTitle">
+                  <div><small>PERSONAL WORKSPACE</small><h4>Financial overview</h4></div>
+                  <span><LuDownload aria-hidden="true" /> Export PDF</span>
+                </div>
                 <div className="stats">
-                  {stats.map(([l, v, w]) => (
-                    <div className="st" key={l}>
-                      <small>{l}</small><b>{v}</b>
-                      <span><i style={{ width: w }} /></span>
-                    </div>
+                  {stats.map(([label, value]) => (
+                    <div className="st" key={label}>{label}<b>{value}</b></div>
+                  ))}
+                </div>
+                <div className="reviewTitle">
+                  <div><h4>Latest client reviews</h4>All companies · 4.0/5 average · 2 total</div>
+                  <span>View all reviews →</span>
+                </div>
+                <div className="reviewPair">
+                  {feedback.map(([name, rating, comment]) => (
+                    <article key={name}>
+                      <div className="reviewAuthor">
+                        <div><b>{name}</b><small>Sebastian Properties</small></div>
+                        <span><LuCircleCheck aria-hidden="true" /> Approved</span>
+                      </div>
+                      <span className="reviewStars" role="img" aria-label={rating + " out of 5 stars"}>{[1,2,3,4,5].map(n => <LuStar key={n} aria-hidden="true" fill={n <= rating ? "currentColor" : "none"} />)}</span><p>{comment}</p>
+                    </article>
                   ))}
                 </div>
               </div>
             </div>
           </div>
-          <p className="cap">Illustrative preview with sample figures.</p>
+          <p className="cap">Dashboard preview with sample figures and reviews.</p>
         </div>
       </section>
 
       <section className="a" id="reviews">
         <div className="w">
-          <div className="eyebrow">Reputation</div>
-          <h2>Let your clients build<br />your reputation.</h2>
-          <p className="lead">After every deal, send one simple review link. No account needed. You choose which approved reviews appear on your public agent profile.</p>
+          <div className="eyebrow">Client reviews & reputation</div>
+          <h2>One review link.<br /><em>No client login required.</em></h2>
+          <p className="lead">Your client opens the link, taps a star rating and writes a review. You choose which checked reviews appear on your public profile.</p>
+          <ReviewRequest />
           <div className="grid">
             {reviews.map(([ic, t, d]) => (
               <div className="card" key={t}><Icon name={ic} /><h3>{t}</h3><p>{d}</p></div>
@@ -161,7 +196,7 @@ export default function Home() {
           <h2>One simple price.</h2>
           <p className="lead">Try everything free for {SITE.trialDays} days. Then one price per agent.</p>
           <div className="pc">
-            <div className="amt">{SITE.price}<small> /Per month</small></div>
+            <div className="amt">{SITE.price}<small> per agent / month</small></div>
             <ul><li>All features included</li><li>{SITE.trialDays}-day free trial</li><li>Cancel any time</li></ul>
             <a className="btn" href={CONTACT_HREF}>Start your free trial</a>
             <p className="note" style={{ position: "relative" }}>Taxes may apply depending on your location.</p>
